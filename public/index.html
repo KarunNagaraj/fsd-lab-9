@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle Sales & Service — Users</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body class="bg-gray-50 text-gray-900">
+    <div class="max-w-5xl mx-auto p-6">
+      <h1 class="text-2xl font-bold mb-4">User Registration (Vehicle Sales & Service)</h1>
+
+      <div class="grid md:grid-cols-2 gap-6">
+        <!-- Register Form -->
+        <form id="registerForm" class="bg-white rounded-2xl shadow p-4 space-y-3" enctype="multipart/form-data">
+          <h2 class="text-xl font-semibold">Register</h2>
+          <div>
+            <label class="block text-sm mb-1">Name</label>
+            <input name="name" class="w-full border rounded-lg p-2" required />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Email</label>
+            <input type="email" name="email" class="w-full border rounded-lg p-2" required />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Phone</label>
+            <input name="phone" class="w-full border rounded-lg p-2" required />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Profile Picture</label>
+            <input type="file" name="profilePic" accept="image/*" class="w-full border rounded-lg p-2 bg-white" required />
+          </div>
+          <button class="px-4 py-2 bg-blue-600 text-white rounded-lg">Submit</button>
+          <p id="registerMsg" class="text-sm mt-2"></p>
+        </form>
+
+        <!-- Update Form -->
+        <form id="updateForm" class="bg-white rounded-2xl shadow p-4 space-y-3" enctype="multipart/form-data">
+          <h2 class="text-xl font-semibold">Update User</h2>
+          <div>
+            <label class="block text-sm mb-1">User ID</label>
+            <input name="id" type="number" class="w-full border rounded-lg p-2" required />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Name (leave blank to keep)</label>
+            <input name="name" class="w-full border rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Email (leave blank to keep)</label>
+            <input type="email" name="email" class="w-full border rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">Phone (leave blank to keep)</label>
+            <input name="phone" class="w-full border rounded-lg p-2" />
+          </div>
+          <div>
+            <label class="block text-sm mb-1">New Profile Picture (optional)</label>
+            <input type="file" name="profilePic" accept="image/*" class="w-full border rounded-lg p-2 bg-white" />
+          </div>
+          <button class="px-4 py-2 bg-emerald-600 text-white rounded-lg">Update</button>
+          <p id="updateMsg" class="text-sm mt-2"></p>
+        </form>
+      </div>
+
+      <!-- Users Table -->
+      <div class="bg-white rounded-2xl shadow p-4 mt-6">
+        <div class="flex items-center justify-between mb-3">
+          <h2 class="text-xl font-semibold">Registered Users</h2>
+          <button id="refreshBtn" class="px-3 py-1.5 border rounded-lg">Refresh</button>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="min-w-full text-sm">
+            <thead class="bg-gray-100">
+              <tr>
+                <th class="text-left p-2">ID</th>
+                <th class="text-left p-2">Photo</th>
+                <th class="text-left p-2">Name</th>
+                <th class="text-left p-2">Email</th>
+                <th class="text-left p-2">Phone</th>
+                <th class="text-left p-2">Created</th>
+                <th class="text-left p-2">Actions</th>
+              </tr>
+            </thead>
+            <tbody id="usersBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
